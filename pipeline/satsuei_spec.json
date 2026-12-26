@@ -1,0 +1,853 @@
+{
+  "mood_notes": "v6.1 velvety soft_light revision: ZERO milky screen wash! Deep ink toes (0.002-0.003), rich punchy gamma (0.96-1.01), vivid skin-safe vibrance (0.24-0.36, skin_protect 0.75-0.82), crisp highlight-only dual bloom & practical anamorphic shimmer.",
+  "profiles": {
+    "wan_01": {
+      "gamma": 1.0,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.013,
+        0.005,
+        -0.005
+      ],
+      "vibrance": 0.27,
+      "skin_protect": 0.82,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          195,
+          130,
+          80
+        ],
+        "bot_bgr": [
+          150,
+          135,
+          120
+        ],
+        "top_opacity": 0.18,
+        "bot_opacity": 0.12,
+        "side_bias": -0.25
+      },
+      "bloom_tight_sigma": 4.0,
+      "bloom_tight_strength": 0.23,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.08,
+      "bloom_thresh": 0.67,
+      "bloom_tint_bgr": [
+        1.06,
+        0.99,
+        0.9
+      ],
+      "anamorphic_thresh": 232,
+      "anamorphic_strength": 0.16,
+      "anamorphic_tint_bgr": [
+        1.08,
+        0.98,
+        0.86
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.12
+    },
+    "wan_02": {
+      "gamma": 1.01,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.01,
+        0.001,
+        0.002
+      ],
+      "vibrance": 0.28,
+      "skin_protect": 0.82,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          175,
+          118,
+          128
+        ],
+        "bot_bgr": [
+          118,
+          168,
+          228
+        ],
+        "top_opacity": 0.18,
+        "bot_opacity": 0.139,
+        "side_bias": 0.6
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.25,
+      "bloom_wide_sigma": 30.0,
+      "bloom_wide_strength": 0.1,
+      "bloom_thresh": 0.65,
+      "bloom_tint_bgr": [
+        0.84,
+        0.92,
+        1.08
+      ],
+      "anamorphic_thresh": 230,
+      "anamorphic_strength": 0.19,
+      "anamorphic_tint_bgr": [
+        0.88,
+        0.95,
+        1.08
+      ],
+      "motes_count": 36,
+      "motes_opacity": 0.18,
+      "motes_color_bgr": [
+        165,
+        220,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.1
+    },
+    "wan_03": {
+      "gamma": 0.99,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.013,
+        0.005,
+        -0.006
+      ],
+      "vibrance": 0.32,
+      "skin_protect": 0.79,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          205,
+          132,
+          86
+        ],
+        "bot_bgr": [
+          165,
+          152,
+          128
+        ],
+        "top_opacity": 0.231,
+        "bot_opacity": 0.124,
+        "side_bias": 0.0
+      },
+      "bloom_tight_sigma": 4.0,
+      "bloom_tight_strength": 0.24,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.1,
+      "bloom_thresh": 0.63,
+      "bloom_tint_bgr": [
+        0.92,
+        0.96,
+        1.06
+      ],
+      "anamorphic_thresh": 224,
+      "anamorphic_strength": 0.2,
+      "anamorphic_tint_bgr": [
+        1.06,
+        0.96,
+        0.84
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.11
+    },
+    "wan_04": {
+      "gamma": 0.99,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.012,
+        0.004,
+        -0.006
+      ],
+      "vibrance": 0.29,
+      "skin_protect": 0.8,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          185,
+          128,
+          86
+        ],
+        "bot_bgr": [
+          125,
+          165,
+          215
+        ],
+        "top_opacity": 0.181,
+        "bot_opacity": 0.139,
+        "side_bias": 0.5
+      },
+      "bloom_tight_sigma": 4.0,
+      "bloom_tight_strength": 0.26,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.11,
+      "bloom_thresh": 0.63,
+      "bloom_tint_bgr": [
+        0.84,
+        0.94,
+        1.1
+      ],
+      "anamorphic_thresh": 226,
+      "anamorphic_strength": 0.2,
+      "anamorphic_tint_bgr": [
+        0.86,
+        0.95,
+        1.08
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.12
+    },
+    "wan_05": {
+      "gamma": 0.98,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.014,
+        0.002,
+        0.001
+      ],
+      "vibrance": 0.35,
+      "skin_protect": 0.75,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          188,
+          92,
+          112
+        ],
+        "bot_bgr": [
+          104,
+          168,
+          245
+        ],
+        "top_opacity": 0.247,
+        "bot_opacity": 0.2,
+        "side_bias": 0.45
+      },
+      "bloom_tight_sigma": 4.5,
+      "bloom_tight_strength": 0.29,
+      "bloom_wide_sigma": 32.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.6,
+      "bloom_tint_bgr": [
+        0.76,
+        0.89,
+        1.12
+      ],
+      "anamorphic_thresh": 220,
+      "anamorphic_strength": 0.25,
+      "anamorphic_tint_bgr": [
+        0.78,
+        0.92,
+        1.12
+      ],
+      "motes_count": 48,
+      "motes_opacity": 0.23,
+      "motes_color_bgr": [
+        150,
+        212,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.1
+    },
+    "wan_07": {
+      "gamma": 0.98,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.014,
+        0.006,
+        -0.007
+      ],
+      "vibrance": 0.31,
+      "skin_protect": 0.76,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          206,
+          136,
+          86
+        ],
+        "bot_bgr": [
+          128,
+          174,
+          224
+        ],
+        "top_opacity": 0.198,
+        "bot_opacity": 0.139,
+        "side_bias": 0.55
+      },
+      "bloom_tight_sigma": 4.0,
+      "bloom_tight_strength": 0.26,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.1,
+      "bloom_thresh": 0.62,
+      "bloom_tint_bgr": [
+        0.86,
+        0.95,
+        1.08
+      ],
+      "anamorphic_thresh": 224,
+      "anamorphic_strength": 0.22,
+      "anamorphic_tint_bgr": [
+        1.02,
+        0.96,
+        0.88
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.11
+    },
+    "wan_08": {
+      "gamma": 0.97,
+      "toe": 0.002,
+      "toe_tint_bgr": [
+        0.016,
+        0.006,
+        -0.004
+      ],
+      "vibrance": 0.31,
+      "skin_protect": 0.75,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          220,
+          118,
+          66
+        ],
+        "bot_bgr": [
+          128,
+          138,
+          222
+        ],
+        "top_opacity": 0.214,
+        "bot_opacity": 0.171,
+        "side_bias": 0.25
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.29,
+      "bloom_wide_sigma": 32.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.59,
+      "bloom_tint_bgr": [
+        0.92,
+        0.94,
+        1.08
+      ],
+      "anamorphic_thresh": 218,
+      "anamorphic_strength": 0.26,
+      "anamorphic_tint_bgr": [
+        1.1,
+        0.96,
+        0.82
+      ],
+      "motes_count": 44,
+      "motes_opacity": 0.21,
+      "motes_color_bgr": [
+        178,
+        226,
+        255
+      ],
+      "star_twinkle": true,
+      "vignette_strength": 0.13
+    },
+    "clip_01": {
+      "gamma": 0.97,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.014,
+        0.006,
+        -0.007
+      ],
+      "vibrance": 0.33,
+      "skin_protect": 0.75,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          214,
+          138,
+          76
+        ],
+        "bot_bgr": [
+          158,
+          150,
+          122
+        ],
+        "top_opacity": 0.264,
+        "bot_opacity": 0.155,
+        "side_bias": 0.0
+      },
+      "bloom_tight_sigma": 4.0,
+      "bloom_tight_strength": 0.27,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.11,
+      "bloom_thresh": 0.6,
+      "bloom_tint_bgr": [
+        0.88,
+        0.95,
+        1.06
+      ],
+      "anamorphic_thresh": 220,
+      "anamorphic_strength": 0.25,
+      "anamorphic_tint_bgr": [
+        1.1,
+        0.95,
+        0.78
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.13
+    },
+    "clip_03": {
+      "gamma": 0.96,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.015,
+        0.006,
+        -0.008
+      ],
+      "vibrance": 0.36,
+      "skin_protect": 0.75,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          212,
+          168,
+          92
+        ],
+        "bot_bgr": [
+          135,
+          158,
+          178
+        ],
+        "top_opacity": 0.28,
+        "bot_opacity": 0.139,
+        "side_bias": 0.2
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.27,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.59,
+      "bloom_tint_bgr": [
+        0.84,
+        0.98,
+        1.06
+      ],
+      "anamorphic_thresh": 220,
+      "anamorphic_strength": 0.25,
+      "anamorphic_tint_bgr": [
+        1.1,
+        0.98,
+        0.8
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.12
+    },
+    "clip_04": {
+      "gamma": 0.96,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.014,
+        0.001,
+        0.002
+      ],
+      "vibrance": 0.35,
+      "skin_protect": 0.76,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          196,
+          102,
+          118
+        ],
+        "bot_bgr": [
+          108,
+          166,
+          244
+        ],
+        "top_opacity": 0.264,
+        "bot_opacity": 0.2,
+        "side_bias": 0.55
+      },
+      "bloom_tight_sigma": 4.4,
+      "bloom_tight_strength": 0.28,
+      "bloom_wide_sigma": 32.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.59,
+      "bloom_tint_bgr": [
+        0.78,
+        0.89,
+        1.12
+      ],
+      "anamorphic_thresh": 222,
+      "anamorphic_strength": 0.23,
+      "anamorphic_tint_bgr": [
+        0.82,
+        0.92,
+        1.1
+      ],
+      "motes_count": 42,
+      "motes_opacity": 0.22,
+      "motes_color_bgr": [
+        155,
+        214,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.11
+    },
+    "clip_05": {
+      "gamma": 0.98,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.013,
+        0.002,
+        -0.004
+      ],
+      "vibrance": 0.32,
+      "skin_protect": 0.76,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          182,
+          104,
+          152
+        ],
+        "bot_bgr": [
+          112,
+          162,
+          224
+        ],
+        "top_opacity": 0.214,
+        "bot_opacity": 0.155,
+        "side_bias": 0.35
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.26,
+      "bloom_wide_sigma": 30.0,
+      "bloom_wide_strength": 0.11,
+      "bloom_thresh": 0.61,
+      "bloom_tint_bgr": [
+        0.88,
+        0.86,
+        1.12
+      ],
+      "anamorphic_thresh": 222,
+      "anamorphic_strength": 0.23,
+      "anamorphic_tint_bgr": [
+        0.92,
+        0.9,
+        1.1
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.11
+    },
+    "clip_06": {
+      "gamma": 0.97,
+      "toe": 0.002,
+      "toe_tint_bgr": [
+        0.014,
+        0.007,
+        -0.007
+      ],
+      "vibrance": 0.35,
+      "skin_protect": 0.76,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          228,
+          178,
+          122
+        ],
+        "bot_bgr": [
+          188,
+          152,
+          168
+        ],
+        "top_opacity": 0.28,
+        "bot_opacity": 0.155,
+        "side_bias": 0.25
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.27,
+      "bloom_wide_sigma": 30.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.6,
+      "bloom_tint_bgr": [
+        1.04,
+        0.99,
+        0.94
+      ],
+      "anamorphic_thresh": 220,
+      "anamorphic_strength": 0.26,
+      "anamorphic_tint_bgr": [
+        1.12,
+        0.98,
+        0.8
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.1
+    },
+    "clip_07": {
+      "gamma": 0.99,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.015,
+        0.005,
+        -0.006
+      ],
+      "vibrance": 0.32,
+      "skin_protect": 0.76,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          232,
+          158,
+          72
+        ],
+        "bot_bgr": [
+          202,
+          118,
+          168
+        ],
+        "top_opacity": 0.231,
+        "bot_opacity": 0.139,
+        "side_bias": -0.25
+      },
+      "bloom_tight_sigma": 4.0,
+      "bloom_tight_strength": 0.29,
+      "bloom_wide_sigma": 28.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.61,
+      "bloom_tint_bgr": [
+        1.06,
+        0.94,
+        1.06
+      ],
+      "anamorphic_thresh": 218,
+      "anamorphic_strength": 0.27,
+      "anamorphic_tint_bgr": [
+        1.12,
+        0.96,
+        0.8
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.11
+    },
+    "clip_08_alley": {
+      "gamma": 0.96,
+      "toe": 0.002,
+      "toe_tint_bgr": [
+        0.015,
+        0.005,
+        -0.008
+      ],
+      "vibrance": 0.35,
+      "skin_protect": 0.76,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          205,
+          132,
+          78
+        ],
+        "bot_bgr": [
+          92,
+          160,
+          232
+        ],
+        "top_opacity": 0.231,
+        "bot_opacity": 0.171,
+        "side_bias": 0.0
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.29,
+      "bloom_wide_sigma": 30.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.59,
+      "bloom_tint_bgr": [
+        0.72,
+        0.9,
+        1.14
+      ],
+      "anamorphic_thresh": 220,
+      "anamorphic_strength": 0.25,
+      "anamorphic_tint_bgr": [
+        0.78,
+        0.92,
+        1.12
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.14
+    },
+    "clip_08_window": {
+      "gamma": 0.97,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.014,
+        0.004,
+        -0.003
+      ],
+      "vibrance": 0.35,
+      "skin_protect": 0.77,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          218,
+          138,
+          92
+        ],
+        "bot_bgr": [
+          152,
+          128,
+          226
+        ],
+        "top_opacity": 0.28,
+        "bot_opacity": 0.2,
+        "side_bias": 0.35
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.28,
+      "bloom_wide_sigma": 30.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.59,
+      "bloom_tint_bgr": [
+        0.92,
+        0.92,
+        1.1
+      ],
+      "anamorphic_thresh": 224,
+      "anamorphic_strength": 0.21,
+      "anamorphic_tint_bgr": [
+        0.9,
+        0.92,
+        1.08
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": false,
+      "vignette_strength": 0.12
+    },
+    "clip_09": {
+      "gamma": 0.98,
+      "toe": 0.003,
+      "toe_tint_bgr": [
+        0.015,
+        0.003,
+        -0.002
+      ],
+      "vibrance": 0.34,
+      "skin_protect": 0.75,
+      "gradient": {
+        "mode": "soft_light",
+        "top_bgr": [
+          212,
+          114,
+          92
+        ],
+        "bot_bgr": [
+          132,
+          136,
+          226
+        ],
+        "top_opacity": 0.247,
+        "bot_opacity": 0.155,
+        "side_bias": 0.0
+      },
+      "bloom_tight_sigma": 4.2,
+      "bloom_tight_strength": 0.28,
+      "bloom_wide_sigma": 30.0,
+      "bloom_wide_strength": 0.12,
+      "bloom_thresh": 0.6,
+      "bloom_tint_bgr": [
+        0.88,
+        0.95,
+        1.08
+      ],
+      "anamorphic_thresh": 220,
+      "anamorphic_strength": 0.24,
+      "anamorphic_tint_bgr": [
+        1.08,
+        0.98,
+        0.84
+      ],
+      "motes_count": 0,
+      "motes_opacity": 0.0,
+      "motes_color_bgr": [
+        155,
+        215,
+        255
+      ],
+      "star_twinkle": true,
+      "vignette_strength": 0.12
+    }
+  }
+}

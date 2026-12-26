@@ -1,0 +1,22 @@
+# Final master renders (hosted in GitHub Release v1.0.0 — exceed GitHub's 100 MB git limit)
+Sekai_wa_Mada_Mawaru_OP.mp4
+Sekai_wa_Mada_Mawaru_NCOP.mp4
+Sekai_wa_Mada_Mawaru_OP_X.mp4
+
+# Pipeline intermediate / build artifacts
+_studio*/
+_work*/
+pipeline/graded/
+pipeline/wan_24fps/
+pipeline/qa/
+pipeline/master_soundtrack_90s.wav
+pipeline/beat_grid.json
+pipeline/clip_cues.json
+
+# Python / OS noise
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
