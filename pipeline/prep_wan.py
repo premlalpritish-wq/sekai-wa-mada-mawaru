@@ -29,7 +29,7 @@ from restore_clips import apply_grade, build_grade_luts  # noqa: E402
 TARGET_W, TARGET_H = 1920, 1080
 
 WAN_CLIPS: Dict[str, Dict] = {
-    "wan_01_stayer_eyes": {"target_fps": 24, "contrast": 0.08, "sat": 1.04, "bloom_strength": 0.07, "bloom_thresh": 0.62,
+    "wan_01_stayer_eyes": {"target_fps": 48, "contrast": 0.08, "sat": 1.04, "bloom_strength": 0.07, "bloom_thresh": 0.62,
                            "bloom_tint_bgr": (0.58, 0.80, 1.06), "shadow_bgr": (0.010, 0.004, -0.006), "mid_bgr": (0.001, 0.000, 0.001), "hi_bgr": (-0.006, 0.002, 0.008)},
     "wan_02_leaver_eyes": {"target_fps": 24, "contrast": 0.07, "sat": 1.04, "bloom_strength": 0.08, "bloom_thresh": 0.60,
                            "bloom_tint_bgr": (0.60, 0.76, 1.10), "shadow_bgr": (0.008, -0.002, 0.002), "mid_bgr": (0.001, -0.001, 0.004), "hi_bgr": (-0.004, 0.000, 0.010)},

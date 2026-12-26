@@ -50,7 +50,6 @@ TOTAL_FRAMES = int(round(DURATION * FPS))  # 2160
 
 CLIP_PATHS: Dict[str, Path] = {
     "clip_01": GRADED_DIR / "clip_01.mp4",
-    "clip_03": GRADED_DIR / "clip_03.mp4",
     "clip_04": GRADED_DIR / "clip_04.mp4",
     "clip_05": GRADED_DIR / "clip_05.mp4",
     "clip_06": GRADED_DIR / "clip_06.mp4",
@@ -208,46 +207,47 @@ def _build_shots(c08_match_sec: float) -> List[Shot]:
     c08_rate = 0.96
     c08_anchor = c08_match_sec - (74.112 - 72.458) * c08_rate
     return [
-        # ACT I — Orchestral Piano & Strings Intro (00:00.00 - 00:13.70)
-        Shot(1,  0.000,  3.425, "wan_01",  "wan_01",         0.00, 1.00, zoom=(1.000, 1.018), zoom_cy=0.46),
-        Shot(2,  3.425,  6.800, "wan_03",  "wan_03",         0.20, 1.00, zoom=(1.000, 1.018), zoom_cy=0.48),
-        Shot(3,  6.800,  9.178, "wan_04",  "wan_04",         0.23, 0.84),
-        Shot(4,  9.178, 13.700, "wan_02",  "wan_02",         0.20, 1.00, zoom=(1.000, 1.032), zoom_cy=0.45),
+        # ACT I — Dreamy 0.55x Slow-Mo Cold Open (6.65s) -> 4.50s Porcelain Logo -> Shared Past -> Vocal Bridge (00:00.00 - 00:20.271)
+        # wan_01 is 48fps optical-flow interpolated so rate=0.55 renders crisp native 24fps slow-motion!
+        Shot(1,  0.000,  6.650, "wan_01",  "wan_01",         0.00, 0.55, zoom=(1.000, 1.022), zoom_cy=0.46),
+        Shot(2, 11.150, 14.300, "wan_03",  "wan_03",         0.20, 1.00, zoom=(1.000, 1.018), zoom_cy=0.48),
+        Shot(3, 14.300, 16.300, "wan_04",  "wan_04",         0.25, 0.85),
+        Shot(4, 16.300, 20.271, "wan_02",  "wan_02",         0.28, 0.95, zoom=(1.000, 1.024), zoom_cy=0.45),
 
-        # ACT II — Verse 1: 4 Intimate Lyric Couplets (00:13.70 - 00:39.996)
-        Shot(5, 13.700, 20.271, "clip_03", "clip_03",        0.00, 1.00),
-        Shot(6, 20.271, 26.738, "clip_04", "clip_04",        0.50, 1.00),
-        Shot(7, 26.738, 30.134, "clip_01", "clip_01",        0.80, 1.00),
-        Shot(8, 30.134, 33.425, "clip_05", "clip_05",        0.40, 1.00),
-        Shot(9, 33.425, 36.728, "clip_05", "clip_05",        3.70, 0.82),
-        Shot(10, 36.728, 39.996, "clip_06", "clip_06",       0.00, 1.00, zoom=(1.000, 1.018), zoom_cy=0.48),
+        # ACT II — Verse 1: Sunset Airport Pull-Back & Rising Tension (00:20.271 - 00:39.996)
+        Shot(5,  20.271, 26.738, "clip_04", "clip_04",        0.50, 1.00),
+        Shot(6,  26.738, 30.134, "clip_01", "clip_01",        0.80, 1.00),
+        Shot(7,  30.134, 33.425, "clip_05", "clip_05",        0.40, 1.00),
+        Shot(8,  33.425, 36.728, "clip_05", "clip_05",        3.70, 0.82),
+        Shot(9,  36.728, 39.996, "clip_06", "clip_06",        0.00, 1.00, zoom=(1.000, 1.018), zoom_cy=0.48),
 
         # ACT III — Pre-Chorus: Crimson Sunset & Walking Forward (00:39.996 - 00:53.116)
-        Shot(11, 39.996, 42.028, "wan_05", "wan_05",         2.88, 0.55),
-        Shot(12, 42.028, 46.585, "clip_04", "clip_04",       5.20, 1.00),
-        Shot(13, 46.585, 49.029, "clip_07", "clip_07",       1.20, 1.00),
-        Shot(14, 49.029, 50.689, "clip_08", "clip_08_alley", 0.80, 1.00, zoom=(1.045, 1.055), zoom_cy=0.50),
-        Shot(15, 50.689, 53.116, "wan_07",  "wan_07",        0.00, 1.00),
+        Shot(10, 39.996, 42.028, "wan_05", "wan_05",          2.88, 0.55),
+        Shot(11, 42.028, 46.585, "clip_04", "clip_04",        5.20, 1.00),
+        Shot(12, 46.585, 49.029, "clip_07", "clip_07",        1.20, 1.00),
+        Shot(13, 49.029, 50.689, "clip_08", "clip_08_alley",  0.80, 1.00, zoom=(1.045, 1.055), zoom_cy=0.50),
+        Shot(14, 50.689, 53.116, "wan_07",  "wan_07",         0.00, 1.00),
 
         # ACT IV — Chorus: Full 16:9 Catharsis (00:53.116 - 01:19.050)
-        Shot(16, 53.116, 59.722, "clip_06", "clip_06",       3.35, 1.00),
-        Shot(17, 59.722, 62.613, "wan_07",  "wan_07",        2.06, 1.00),
-        Shot(18, 62.613, 66.310, "clip_07", "clip_07",       6.15, 1.00),
-        Shot(19, 66.310, 72.458, "clip_09", "clip_09",       3.45, 1.00),
-        Shot(20, 72.458, 79.050, "clip_08", "clip_08_window", c08_anchor, c08_rate, zoom=(1.045, 1.055), zoom_cy=0.50),
+        Shot(15, 53.116, 59.722, "clip_06", "clip_06",        3.35, 1.00),
+        Shot(16, 59.722, 62.613, "wan_07",  "wan_07",         2.06, 1.00),
+        Shot(17, 62.613, 66.310, "clip_07", "clip_07",        6.15, 1.00),
+        Shot(18, 66.310, 72.458, "clip_09", "clip_09",        3.45, 1.00),
+        Shot(19, 72.458, 79.050, "clip_08", "clip_08_window", c08_anchor, c08_rate, zoom=(1.045, 1.055), zoom_cy=0.50),
 
         # ACT V — Solo Piano Outro & Living Starry Finale (01:19.050 - 01:30.000)
-        Shot(21, 79.050, 82.720, "wan_03", "wan_03",         0.70, 0.95, zoom=(1.000, 1.018), zoom_cy=0.48),
-        Shot(22, 82.720, 90.000, "wan_08", "wan_08",         0.34, 0.63, zoom=(1.000, 1.028), zoom_cy=0.52),
+        Shot(20, 79.050, 82.720, "wan_03", "wan_03",          0.70, 0.95, zoom=(1.000, 1.018), zoom_cy=0.48),
+        Shot(21, 82.720, 90.000, "wan_08", "wan_08",          0.34, 0.63, zoom=(1.000, 1.028), zoom_cy=0.52),
     ]
 
 
-# ONLY 4 true live-motion cross-dissolves (shot_idx_b, t_start, t_end)
+# 5 true live-motion cross-dissolves (shot_idx_b, t_start, t_end)
 DISSOLVES: List[Tuple[int, float, float]] = [
-    (3,   6.58,  7.03),
-    (11, 39.77, 40.22),
-    (21, 78.60, 79.50),
-    (22, 82.22, 83.22),
+    (3,  14.05, 14.55),  # wan_03 -> wan_04 silky bridge across vocal entry
+    (4,  16.05, 16.55),  # wan_04 -> wan_02 konbini warmth into sunset airport eyes
+    (10, 39.77, 40.22),  # clip_06 -> wan_05
+    (20, 78.60, 79.50),  # clip_08_window -> wan_03
+    (21, 82.22, 83.22),  # wan_03 -> wan_08
 ]
 
 
@@ -272,19 +272,32 @@ def primary_shot(shots: List[Shot], t: float) -> Shot:
 
 def build_base_frame(readers: Dict[str, ClipReader], shots: List[Shot], by_idx: Dict[int, Shot], t: float, f_idx: int) -> np.ndarray:
     frame: Optional[np.ndarray] = None
-    for idx_b, ta, tb in DISSOLVES:
-        if ta <= t < tb:
-            e = _ease_cosine((t - ta) / max(1e-4, tb - ta))
-            fa = eval_finished_shot(readers, by_idx[idx_b - 1], t, f_idx)
-            fb = eval_finished_shot(readers, by_idx[idx_b], t, f_idx)
-            frame = fa * (1.0 - e) + fb * e
-            break
-    if frame is None:
-        frame = eval_finished_shot(readers, primary_shot(shots, t), t, f_idx)
+    # Act I slowed 0.55x cold-open (6.65s) -> asymmetric white-out -> 4.50s porcelain logo -> wan_03
+    if 6.650 <= t < 11.150:
+        frame = vfx_v6.render_porcelain_title_card(t=t, t_start=6.650, t_end=11.150)
+    else:
+        for idx_b, ta, tb in DISSOLVES:
+            if ta <= t < tb:
+                e = _ease_cosine((t - ta) / max(1e-4, tb - ta))
+                fa = eval_finished_shot(readers, by_idx[idx_b - 1], t, f_idx)
+                fb = eval_finished_shot(readers, by_idx[idx_b], t, f_idx)
+                frame = fa * (1.0 - e) + fb * e
+                break
+        if frame is None:
+            frame = eval_finished_shot(readers, primary_shot(shots, t), t, f_idx)
 
-    # Single clean optical warm-white chorus bloom (vfx_v6: u=1.0 peak -> u=0.0 settled!)
-    if 53.116 <= t < 53.260:
-        u_fade = 1.0 - _clamp01((t - 53.116) / (53.260 - 53.116))
+        # Asymmetric highlight-first white-out out of slow-mo wan_01 (5.25 - 6.65s, 1.40s)
+        if 5.250 <= t < 6.650:
+            p = _ease_in_out_cubic((t - 5.250) / 1.400)
+            frame = vfx_v6.highlight_white_transition(frame, progress=p)
+        # Reverse asymmetric highlight-first emergence into wan_03 shared umbrella (11.15 - 12.35s, 1.20s)
+        elif 11.150 <= t < 12.350:
+            p = 1.0 - _ease_in_out_cubic((t - 11.150) / 1.200)
+            frame = vfx_v6.highlight_white_transition(frame, progress=p)
+
+    # Chorus drop highlight-first optical white bloom with graceful 0.36s decay (echoes Act I poise)
+    if 53.116 <= t < 53.476:
+        u_fade = (1.0 - _clamp01((t - 53.116) / (53.476 - 53.116))) ** 1.4
         frame = vfx_v6.optical_white_bloom(frame, u_fade)
 
     # Subtle unified 24fps film grain (BEFORE letterbox so #000000 bars stay strictly 0)
@@ -300,17 +313,9 @@ def build_base_frame(readers: Dict[str, ClipReader], shots: List[Shot], by_idx: 
     if bar_px > 0.0:
         frame = vfx_v6.apply_letterbox(frame, bar_px)
 
-    # Opening fade-in from #000000 (0.00 - 0.35s)
+    # Opening fade-in from #000000 (0.00 - 0.35s); 13.35s dip-to-black removed for unbroken memory dissolve.
     if t < 0.350:
         frame = frame * _ease_cosine(t / 0.350)
-
-    # Quiet solo-piano dip-to-black breath (13.35 - 13.92s)
-    if 13.350 <= t < 13.550:
-        frame = frame * (1.0 - _ease_cosine((t - 13.350) / 0.200))
-    elif 13.550 <= t < 13.700:
-        frame = np.zeros((H, W, 3), dtype=np.float32)
-    elif 13.700 <= t < 13.920:
-        frame = frame * _ease_cosine((t - 13.700) / 0.220)
 
     return frame
 
@@ -336,11 +341,10 @@ def _env_op_dy(t: float, ti: float, to: float, fi: float = 0.42, fo: float = 0.4
 
 def apply_op_overlays(frame: np.ndarray, t: float) -> np.ndarray:
     out = frame
-    if 9.55 < t < 12.85:
-        op, dy = _env_op_dy(t, 9.55, 12.85, 0.50, 0.50, 7.0)
-        out = vfx_v6.render_mini_title(out, opacity=op, offset_y=dy)
+    # Non-overlapping clean pacing: Lyric 1 glides over vocal entry (wan_04->wan_02),
+    # then Credit 1 sits cleanly on wan_02's dark navy lower-left corner before clip_04.
     for cid, ti, to in (
-        (1,  3.85,  6.55),
+        (1, 17.30, 20.00),
         (2, 20.80, 24.20),
         (3, 27.10, 29.90),
         (4, 42.40, 46.10),
@@ -351,7 +355,7 @@ def apply_op_overlays(frame: np.ndarray, t: float) -> np.ndarray:
             op, dy = _env_op_dy(t, ti, to, 0.42, 0.40, 6.0)
             out = vfx_v6.render_credit(out, cid, opacity=op, offset_y=dy)
     for lid, ti, to in (
-        (1, 14.10, 17.55),
+        (1, 13.85, 17.10),
         (2, 33.65, 36.50),  # trimmed cleanly BEFORE 36.728s platform cut!
         (3, 54.00, 58.50),
         (4, 74.30, 78.40),
@@ -369,7 +373,7 @@ def _apply_title(frame: np.ndarray, t: float, t_start: float = 83.2, t_end: floa
     gout = _ease_in_out_cubic((t_end - t) / 1.2)
     reveal_u = _clamp01(dt / 2.2)
     op = _clamp01(dt / 0.35) * gout
-    return vfx_v6.render_title_card(frame, opacity=op, reveal_u=reveal_u)
+    return vfx_v6.render_title_card(frame, opacity=op, reveal_u=reveal_u, t=t)
 
 
 def open_pipe(out_path: Path) -> subprocess.Popen:
@@ -408,7 +412,7 @@ def main() -> int:
         assert -0.005 <= s0 and s1 <= readers[s.clip_id].dur + 0.04, (
             f"Shot {s.idx} ({s.clip_id}) OOB: [{s0:.3f}, {s1:.3f}] vs {readers[s.clip_id].dur:.3f}"
         )
-    print("[assemble_v6] All 22 shots + 4 live-motion dissolve handles VERIFIED!")
+    print("[assemble_v6] All 21 shots + 5 live-motion dissolve handles VERIFIED!")
 
     tmp_op, tmp_ncop = OUT_OP.with_suffix(".tmp.mp4"), OUT_NCOP.with_suffix(".tmp.mp4")
     p_op, p_ncop = open_pipe(OUT_OP), open_pipe(OUT_NCOP)

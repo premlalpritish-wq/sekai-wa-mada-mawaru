@@ -73,9 +73,10 @@ def main() -> int:
         fr = read_t(cap_o, ts)
         print(f"  Full-16:9 @ {ts:5.2f}s: top_mean={fr[:72].mean():.2f}, bot_mean={fr[-72:].mean():.2f}")
     for ts, label in [
-        (1.5, "creditless hook"), (5.0, "Credit 1"), (11.2, "Mini-Title"), (15.5, "Lyric 1"),
-        (22.5, "Credit 2"), (28.5, "Credit 3"), (35.5, "Lyric 2"), (37.2, "post-Lyric2 clean"),
-        (44.0, "Credit 4"), (56.0, "Lyric 3"), (64.5, "Credit 5"), (68.5, "Credit 6"),
+        (1.5, "creditless hook"), (9.2, "Act I porcelain logo (identical)"), (13.0, "umbrella memory"),
+        (15.5, "Lyric 1"), (18.5, "Credit 1"), (22.5, "Credit 2"), (28.5, "Credit 3"),
+        (35.5, "Lyric 2"), (37.2, "post-Lyric2 clean"), (44.0, "Credit 4"),
+        (56.0, "Lyric 3"), (64.5, "Credit 5"), (68.5, "Credit 6"),
         (76.0, "Lyric 4"), (86.0, "Grand Title (identical)"),
     ]:
         mad = float(np.mean(np.abs(read_t(cap_o, ts).astype(np.float32) - read_t(cap_n, ts).astype(np.float32))))
@@ -83,10 +84,10 @@ def main() -> int:
 
     print("\n=== 3. CONTACT SHEET & KEY STILLS ===")
     cs_times = [
-        1.2, 5.0, 6.80, 8.0, 11.2, 13.60,
-        15.8, 17.5, 22.5, 28.5, 31.8, 35.5,
+        1.8, 5.75, 7.80, 9.50, 11.75, 13.20,
+        14.8, 18.5, 20.6, 22.5, 28.5, 35.5,
         37.2, 40.5, 44.0, 47.8, 49.8, 51.8,
-        53.16, 56.0, 64.5, 68.5, 76.0, 86.0,
+        53.20, 56.0, 64.5, 68.5, 76.0, 86.0,
     ]
     tw, th = 480, 270
     canvas = Image.new("RGB", (4 * tw, 6 * th), (0, 0, 0))
@@ -102,7 +103,7 @@ def main() -> int:
 
     stills_dir = QA_DIR / "stills"
     stills_dir.mkdir(exist_ok=True)
-    for ts in (5.0, 11.2, 15.8, 22.5, 28.5, 35.5, 37.2, 40.5, 44.0, 53.16, 56.0, 64.5, 68.5, 74.12, 76.0, 86.0):
+    for ts in (3.50, 5.75, 7.80, 9.50, 11.75, 13.20, 14.8, 18.5, 20.6, 22.5, 28.5, 35.5, 37.2, 40.5, 44.0, 53.20, 56.0, 64.5, 68.5, 74.12, 76.0, 86.0):
         cv2.imwrite(str(stills_dir / f"t_{ts:05.2f}s.png"), read_t(cap_o, ts))
     cap_o.release()
     cap_n.release()

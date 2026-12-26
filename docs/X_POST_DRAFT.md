@@ -1,24 +1,23 @@
-# X (Twitter) Post Drafts — *Sekai wa Mada Mawaru*
+# X (Twitter) Post Drafts — *Sekai wa Mada Mawaru* (`v1.1.0`)
 
-Attach **`Sekai_wa_Mada_Mawaru_OP_X.mp4`** (1080p24, `+faststart` H.264/AAC, `-14.1 LUFS`) from [Release v1.0.0](https://github.com/premlalpritish-wq/sekai-wa-mada-mawaru/releases/tag/v1.0.0).
+Attach **`Sekai_wa_Mada_Mawaru_OP_X.mp4`** (1080p24, `+faststart` H.264/AAC, `-14.0 LUFS`) from [Release `v1.1.0`](https://github.com/premlalpritish-wq/sekai-wa-mada-mawaru/releases/tag/v1.1.0).
 
 ---
 
 ## Option 1 — Single High-Impact Post
 
-> I tried making a 90-second theatrical anime opening using **only** a Google AI Pro subscription and zero other paid AI tools.
+> I tried making a 90-second theatrical anime opening using **only** a Google AI Pro subscription and $0 on any other paid AI tool.
 >
 > No Kling. No Runway. No Sora. No Midjourney. No Premiere/AE.
 >
 > Stack:
-> - Gemini + Veo (base clips, character sheets, synopsis, original song)
-> - Google Antigravity multi-agent studio (directing, QA, finishing)
-> - Colab GPU credits running open-weights Wan 2.1 I2V 14B (~12h)
-> - Custom Python / OpenCV / Numba / FFmpeg *Satsuei* finishing
+> • Gemini + Veo (base clips, character sheets, synopsis, original song)
+> • Google Colab GPU credits running open-weights Wan 2.1 I2V 14B (~12h)
+> • Google Antigravity multi-agent studio + custom Python/OpenCV/Numba/FFmpeg *Satsuei* finishing
 >
-> It took 6 brutal iterations to kill the "AI slideshow slop." Even my own QA agent scored it **7.4/10 vs. broadcast TV** (9.0/10 as an indie AI proof-of-concept).
+> **Honest disclaimer for anyone replicating:** The AI studio got it to `7.4/10` (`v1.0.0`, also kept in the repo). Pushing it to `8.3/10` broadcast / `9.6/10` indie pitch (`v1.1.0`) took **3 human creative calls** — adding the white-out stylized logo reveal, slowing the opening `48fps → 0.55×`, and cutting the mismatched ticket-gate clip. All code, execution & QA were done by the agents.
 >
-> Full code, Colab notebook, raw clips & 1080p24 masters:
+> Repo, raw clips, Colab notebook & both releases (`v1.0.0` vs `v1.1.0`):
 > https://github.com/premlalpritish-wq/sekai-wa-mada-mawaru
 
 ---
@@ -26,38 +25,39 @@ Attach **`Sekai_wa_Mada_Mawaru_OP_X.mp4`** (1080p24, `+faststart` H.264/AAC, `-1
 ## Option 2 — 4-Post Thread
 
 ### Post 1/4 (Attach `Sekai_wa_Mada_Mawaru_OP_X.mp4`)
-> Experiment: Can you generate a 90-second theatrical anime opening using **only** a Google AI Pro subscription — and $0 on any other paid AI tool?
+> Experiment: Can you make a 90-second theatrical anime opening using **only** a Google AI Pro subscription — and $0 on any other paid AI tool?
 >
 > Meet **Sekai wa Mada Mawaru (世界はまだ回る)** — *The World Still Turns*.
 >
-> Here's the final v6 master, how the multi-agent studio pulled it off, and what honestly still falls short. 🧵👇
+> What the AI did on its own, where my human direction stepped in, and the open-source repo to replicate it. 🧵👇
 
 ### Post 2/4
 > The $0-extra stack:
 >
-> • **Gemini / Veo:** 9 base 10s clips, character lock sheets, plot synopsis & original 90s theme
-> • **Google Colab GPU credits:** ~12 hours rendering open-weights `Wan-AI/Wan2.1-I2V-14B` across 8 character-locked keyframes
-> • **Google Antigravity:** Orchestrated specialist subagents (Color Director, VFX/Typography Engineer, Audio Master, QA Critics)
-> • **Local OSS finishing:** Python + OpenCV + Numba + Librosa + FFmpeg (1080p `lanczos`, optical-flow 24fps, custom *Satsuei* grading, `-14.1 LUFS` audio master)
+> • **Gemini / Veo:** 9 base 10s clips, character lock sheets, plot synopsis & original theme
+> • **Colab GPU credits:** ~12 hours rendering open-weights `Wan-AI/Wan2.1-I2V-14B` across 8 keyframes
+> • **Google Antigravity:** Orchestrated specialist agents (Director, Color Director, VFX/Typography Engineer, Anti-Slop QA Critic)
+> • **Local OSS finishing:** Python + OpenCV + Numba + Librosa + FFmpeg (`lanczos` 1080p, `minterpolate` 24/32/48fps optical flow, `soft_light` *Satsuei* grade, `-14.0 LUFS` audio master)
 
 ### Post 3/4
-> Biggest lesson from v1 → v6:
+> **Full transparency disclaimer (AI vs. Human):**
 >
-> v1–v3 were total slideshow slop.
-> v4 had real animation — and still felt awful because of gimmick whip-pans, light-leaks, split-screens, and a frozen-frame dissolve bug.
+> I'm shipping **both** cuts on GitHub so you can compare honestly:
 >
-> Killing every gimmick in v5 (22 lyric-locked shots, clean hard cuts, 4 live-motion dissolves, 1 `#000000` letterbox snap-open at the chorus) instantly made it feel like cinema.
+> • **`v1.0.0` (Autonomous AI baseline — `7.4/10` broadcast / `9.0/10` indie pitch):** Reached purely with high-level anti-slop feedback.
+> • **`v1.1.0` (This cut — `8.3/10` broadcast / `9.6/10` indie pitch):** I introduced 3 specific creative-direction calls:
+>   1. Fade to white when he closes his eyes → slow stylized logo reveal → emerge into the umbrella scene (and carry that style across the OP)
+>   2. Slow the opening shot down (`48fps` optical flow → `0.55×`, `6.65s`) so every beat registers
+>   3. Cut the semi-live-action ticket-gate tap clip + chime SFX for tonal unity
 >
-> v6 added restrained *Satsuei* polish: `soft_light` directional gradients (killed milky `screen` haze), deep indigo toes, skin-safe vibrance, highlight-only bloom, sparse air motes, starlight twinkle, and a lifted Grand Title clearing the contrail.
+> 100% of the implementation — bespoke vector logo, `Shippori Mincho` typography, highlight-first bloom math, audio hush, optical flow, and QA — was executed by the AI studio.
 
 ### Post 4/4
-> Unfiltered team verdict on v6 (no sugarcoating):
+> Biggest takeaway from v1 → v9:
 >
-> • **7.4/10** vs. broadcast TV anime OP (**9.0/10** vs. indie AI pitch)
-> • **7.5/10** color & atmosphere
-> • **8.6/10** optical VFX & typography
+> AI can now handle *craft and execution* inside a multi-agent studio surprisingly well — once you strip out gimmick transitions and force brutal QA.
 >
-> Post-processing hit its ceiling. The real gaps are base AI clip limits (one slightly live-action ticket-gate clip, brief face softness at `38–39s`, one sci-fi-leaning city beat, and a single slightly grey peak flash at `53.16s`).
+> **Taste, pacing, and knowing what to cut** still multiply the result instantly.
 >
-> Open-sourced everything — pipeline code, Colab notebook, raw Wan 2.1 clips, and both 1080p24 OP/NCOP masters:
+> Full pipeline, Colab notebook, raw Wan 2.1 renders, and both 1080p24 releases (`v1.0.0` & `v1.1.0`):
 > https://github.com/premlalpritish-wq/sekai-wa-mada-mawaru

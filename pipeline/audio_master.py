@@ -27,7 +27,7 @@ TARGET_SAMPLES = 90 * SR
 CHORUS_DROP_S, SPLICE_A_START, SPLICE_B_START, XFADE_DUR = 53.116, 79.050, 167.420, 0.550
 REVERB_SRC_START, REVERB_SRC_END, REVERB_TAIL_START, REVERB_TAIL_END = 78.480, 79.100, 79.050, 80.150
 FADE_IN_DUR, FADE_OUT_DUR = 0.150, 2.000
-RAIN_END_S, RAIN_FADE_START_S, RAIN_RMS_DBFS, IC_PEAK_DBFS = 6.500, 4.500, -24.0, -22.0
+RAIN_END_S, RAIN_RMS_DBFS, IC_PEAK_DBFS = 15.000, -24.0, -22.0
 RISER_START_S, BREATH_CUT_S, WHOOSH_END_S, WHOOSH_PEAK_DBFS = 51.550, 0.018, 55.250, -11.5
 TARGET_LUFS, TARGET_TP_DBTP = -14.0, -1.5
 
@@ -112,13 +112,37 @@ def synth_rain(rng: np.random.Generator) -> np.ndarray:
         md = sosfiltfilt(butter(2, 14.0, "lowpass", fs=SR, output="sos"), rng.standard_normal(n))
         md /= (np.std(md) + 1e-12)
         dr = np.zeros(n); dn = int(0.010 * SR); de = np.exp(-np.arange(dn) / (0.0022 * SR))
-        for p, a in zip(rng.integers(0, n - int(0.015 * SR), 95), rng.uniform(0.18, 0.75, 95)):
+        for p, a in zip(rng.integers(0, n - int(0.015 * SR), 205), rng.uniform(0.18, 0.75, 205)):
             dr[p:p + dn] += a * de * rng.standard_normal(dn)
         r[:, ch] = bed * sw * np.clip(1.0 + 0.12 * md, 0.75, 1.30) + 0.18 * sosfiltfilt(sdr, dr)
     r = 0.90 * r + 0.10 * r[:, ::-1]
-    r *= db_to_lin(RAIN_RMS_DBFS) / (float(np.sqrt(np.mean(r[int(0.20 * SR):int(RAIN_FADE_START_S * SR)] ** 2))) + 1e-12)
-    r[:int(round(FADE_IN_DUR * SR))] *= cos_in(int(round(FADE_IN_DUR * SR)))[:, None]
-    fs = int(round(RAIN_FADE_START_S * SR)); r[fs:] *= cos_out(n - fs)[:, None]
+    # Normalize against full present-tense train window rain (0.20 - 4.50s)
+    r *= db_to_lin(RAIN_RMS_DBFS) / (float(np.sqrt(np.mean(r[int(0.20 * SR):int(4.50 * SR)] ** 2))) + 1e-12)
+    # Musical envelope matched to slowed 0.55x cold-open (6.65s) + 4.50s porcelain logo + umbrella memory:
+    #   0.00-0.15s fade in | 0.15-5.25s train rain | 5.25-6.65s dip to hush
+    #   6.65-11.00s whisper hush during porcelain logo | 11.00-12.35s swell into umbrella
+    #   12.35-13.75s umbrella rain | 13.75-15.00s smooth fade into vocal/konbini eaves
+    env = np.empty(n, dtype=np.float64)
+    for i in range(n):
+        ts = i / SR
+        if ts < 0.150:
+            env[i] = 0.5 * (1.0 - np.cos(np.pi * (ts / 0.150)))
+        elif ts < 5.250:
+            env[i] = 1.0
+        elif ts < 6.650:
+            u = (ts - 5.250) / 1.400
+            env[i] = 1.0 - 0.84 * (0.5 * (1.0 - np.cos(np.pi * u)))
+        elif ts < 11.000:
+            env[i] = 0.16
+        elif ts < 12.350:
+            u = (ts - 11.000) / 1.350
+            env[i] = 0.16 + 0.76 * (0.5 * (1.0 - np.cos(np.pi * u)))
+        elif ts < 13.750:
+            env[i] = 0.92
+        else:
+            u = min(1.0, (ts - 13.750) / 1.250)
+            env[i] = 0.92 * (0.5 * (1.0 + np.cos(np.pi * u)))
+    r *= env[:, None]
     return r
 
 
@@ -213,13 +237,13 @@ def limit_4x(audio: np.ndarray, ceil_db: float) -> tuple[np.ndarray, float]:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(); p.add_argument("--ic-time", type=float, required=True); ic_t = p.parse_args().ic_time
+    p = argparse.ArgumentParser(); p.add_argument("--ic-time", type=float, default=-1.0); ic_t = p.parse_args().ic_time
     src = decode_mp3(SRC_MP3)
     mix = build_music(src)
     rng = np.random.default_rng(20261226)
     rain = synth_rain(rng); mix[:len(rain)] += rain
-    if ic_t >= 0:
-        ic = synth_ic(); idx = int(round(ic_t * SR)); mix[idx:idx + len(ic)] += ic
+    # IC gate chime intentionally disabled (clip_03 ticket gate removed from edit).
+    _ = ic_t
     rt, ri = synth_riser_train(rng); mix[ri:ri + len(rt)] += rt
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf: tmp = Path(tf.name)
     try:

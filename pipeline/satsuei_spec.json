@@ -479,10 +479,10 @@
       "vignette_strength": 0.12
     },
     "clip_04": {
-      "gamma": 0.96,
+      "gamma": 0.95,
       "toe": 0.003,
       "toe_tint_bgr": [
-        0.014,
+        0.012,
         0.001,
         0.002
       ],
@@ -491,18 +491,18 @@
       "gradient": {
         "mode": "soft_light",
         "top_bgr": [
-          196,
-          102,
-          118
+          182,
+          112,
+          125
         ],
         "bot_bgr": [
           108,
           166,
           244
         ],
-        "top_opacity": 0.264,
-        "bot_opacity": 0.2,
-        "side_bias": 0.55
+        "top_opacity": 0.21,
+        "bot_opacity": 0.18,
+        "side_bias": 0.58
       },
       "bloom_tight_sigma": 4.4,
       "bloom_tight_strength": 0.28,
