@@ -131,6 +131,12 @@ Independent specialist subagents handled directing notes, color profiling, VFX/t
 ├── docs/
 │   ├── media/                                 # hero_finale_title.jpg, cold_open_logo.jpg, showcase_grid.jpg
 │   └── X_POST_DRAFT.md                        # Ready-to-post single tweet & 4-post thread
+├── x_campaign/                                # 5 X follow-up post packs (videos, cleaned sheets, verbatim prompt dump)
+│   ├── post_01_before_after/                  # 22s side-by-side raw vs final comparison clip
+│   ├── post_02_character_sheets/              # Cleaned sheets, prompt card & verbatim prompts_full.md
+│   ├── post_03_song_lyrics/                   # 38s isolated song lyrics visualizer + standalone MP3
+│   ├── post_04_three_fixes/                   # 3 human-fix exhibits (MP4 + PNG) + breakdown thread
+│   └── post_05_ed_teaser/                     # 60s anime ED teaser card + 8s loop + open call
 ├── gemini_generated_video_*.mp4               # 9 raw Veo source clips (clip_03 excluded in v1.1.0)
 ├── 1798145856031.png / 1798145866118.png      # Character lock sheets
 ├── music.mp3                                  # Original source song (2:59, 192 kbps)
@@ -155,6 +161,16 @@ Independent specialist subagents handled directing notes, color profiling, VFX/t
    pipeline\.venv\Scripts\python.exe pipeline\assemble_v6.py
    pipeline\.venv\Scripts\python.exe pipeline\verify_v6.py
    ```
+
+---
+
+## Verbatim Prompts & Breakdown Assets
+
+- **Full Prompt Dump (`prompts_full.md`):** [`x_campaign/post_02_character_sheets/prompts_full.md`](x_campaign/post_02_character_sheets/prompts_full.md) — character visual locks, Wan 2.1 I2V motion prompts + negative prompt, and Gemini keyframe generation prompts.
+- **Before vs After (`22s` clip):** [`x_campaign/post_01_before_after/before_after_x.mp4`](x_campaign/post_01_before_after/before_after_x.mp4)
+- **Isolated Original Song (`38s` visualizer + MP3):** [`x_campaign/post_03_song_lyrics/`](x_campaign/post_03_song_lyrics/)
+- **3 Human Fixes Visual Exhibits:** [`x_campaign/post_04_three_fixes/`](x_campaign/post_04_three_fixes/)
+- **Next Experiment (60s ED Teaser):** [`x_campaign/post_05_ed_teaser/`](x_campaign/post_05_ed_teaser/)
 
 ---
 
